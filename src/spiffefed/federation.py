@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+from urllib.parse import urlsplit
 
 ERROR = "invalid federation material"
 STAGES = ("parse", "verify", "freshness", "federate", "verdict")
@@ -49,7 +50,6 @@ def _int(value, low, high):
 
 def _domain(value):
     text = _label(value, 64)
-    text = text.lower()
     if any(char not in DOMAIN_CHARS for char in text):
         raise ValueError(ERROR)
     if text.startswith(".") or text.endswith(".") or ".." in text:
